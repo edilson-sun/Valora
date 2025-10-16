@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valores para la Vida - Escuela Mahanaym</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <h1>Valores para la Vida</h1>
+                 
+                    <span>Educando en Valores</span>
+             </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a></li>
+                    <li><a href="#valores" class="nav-link" data-section="valores">Valores</a></li>
+                    <li><a href="#ensenanzas" class="nav-link" data-section="ensenanzas">Enseñanzas</a></li>
+                    <li><a href="#evaluacion" class="nav-link" data-section="evaluacion">Evaluación</a></li>
+                    <li><a href="#juegos" class="nav-link" data-section="juegos">Juegos</a></li>
+                    <li><a href="#recursos" class="nav-link" data-section="recursos">Recursos</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Sección de Inicio -->
+        <section id="inicio" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2>Formando Ciudadanos con Valores</h2>
+                        <p>Una plataforma educativa interactiva para aprender, reflexionar y practicar valores fundamentales en la escuela y en casa.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number" data-target="12">0</span>
+                                <span class="stat-label">Valores</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" data-target="24">0</span>
+                                <span class="stat-label">Actividades</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" data-target="5">0</span>
+                                <span class="stat-label">Juegos</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="startLearning">
+                            <i class="fas fa-play"></i> Comenzar Aprendizaje
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-element" id="floating1">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="floating-element" id="floating2">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="floating-element" id="floating3">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="container">
+                    <h3>¿Por qué enseñar valores?</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Mejora la Convivencia</h4>
+                            <p>Los valores fomentan relaciones respetuosas y armoniosas en el entorno escolar y familiar.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4>Desarrollo Integral</h4>
+                            <p>Contribuyen al desarrollo emocional, social y moral de niños y adolescentes.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Prevención de Problemas</h4>
+                            <p>Ayudan a prevenir situaciones de acoso, violencia y otros problemas sociales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Valores -->
+        <section id="valores" class="section">
+            <div class="container">
+                <h2>Valores Fundamentales</h2>
+                <p class="section-description">Explora los valores esenciales para el desarrollo personal y la convivencia social. Cada valor incluye una definición detallada, ejemplos prácticos y su importancia en la sociedad.</p>
+                
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="social">Sociales</button>
+                    <button class="filter-btn" data-filter="personal">Personales</button>
+                    <button class="filter-btn" data-filter="moral">Morales</button>
+                </div>
+                
+                <div class="values-grid" id="valuesContainer">
+                    <!-- Los valores se cargarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Enseñanzas -->
+        <section id="ensenanzas" class="section">
+            <div class="container">
+                <h2>Enseñanzas y Reflexiones</h2>
+                <p class="section-description">Aprende a través de historias, ejemplos y situaciones de la vida real.</p>
+                
+                <div class="teachings-container">
+                    <div class="teaching-tabs">
+                        <button class="tab-btn active" data-tab="historias">Historias</button>
+                        <button class="tab-btn" data-tab="ejemplos">Ejemplos Prácticos</button>
+                        <button class="tab-btn" data-tab="reflexiones">Reflexiones</button>
+                    </div>
+                    
+                    <div class="teaching-content">
+                        <!-- Dentro de la sección de Enseñanzas, en el panel "historias" -->
+  <div class="tab-panel active" id="historias">
+    <div class="stories-container">
+        <!-- Historia 1 - Original -->
+        <div class="story-card">
+            <h3>La Honestidad de María</h3>
+            <p>María encontró una cartera en el parque con dinero y documentos importantes. Aunque nadie la vio, decidió buscar al dueño y devolverla. Su honestidad fue recompensada con la gratitud de una familia agradecida.</p>
+            <div class="story-meta">
+                <span class="value-tag">Honestidad</span>
+                <span class="difficulty-tag">Fácil</span>
+            </div>
+        </div>
+        
+        <!-- Historia 2 - Nueva -->
+        <div class="story-card">
+            <h3>El Esfuerzo de Carlos</h3>
+            <p>Carlos tenía dificultades con matemáticas, pero en lugar de rendirse, dedicó tiempo extra cada día a practicar. Su perseverancia lo llevó no solo a mejorar sus notas, sino a convertirse en tutor de otros compañeros.</p>
+            <div class="story-meta">
+                <span class="value-tag">Perseverancia</span>
+                <span class="difficulty-tag">Intermedio</span>
+            </div>
+        </div>
+        
+        <!-- Historia 3 - Nueva -->
+        <div class="story-card">
+            <h3>La Solidaridad de Ana</h3>
+            <p>Cuando Ana vio que su nueva compañera de clase, Luisa, llegaba de otro país y se sentía sola, organizó un grupo de bienvenida. Juntas ayudaron a Luisa a adaptarse y pronto se convirtieron en grandes amigas.</p>
+            <div class="story-meta">
+                <span class="value-tag">Solidaridad</span>
+                <span class="difficulty-tag">Fácil</span>
+            </div>
+        </div>
+        
+        <!-- Historia 4 - Nueva -->
+        <div class="story-card">
+            <h3>La Responsabilidad de Pedro</h3>
+            <p>Pedro era el encargado de cuidar la mascota de la clase durante el fin de semana. Aunque tenía muchos planes, priorizó sus responsabilidades y aseguró que el conejito estuviera bien alimentado y cuidado.</p>
+            <div class="story-meta">
+                <span class="value-tag">Responsabilidad</span>
+                <span class="difficulty-tag">Fácil</span>
+            </div>
+        </div>
+        
+        <!-- Historia 5 - Nueva -->
+        <div class="story-card">
+            <h3>El Respeto de Sofía</h3>
+            <p>Sofía notó que algunos compañeros se burlaban de las tradiciones culturales de un estudiante nuevo. En lugar de unirse, defendió el derecho de cada persona a mantener sus costumbres y enseñó a todos sobre respeto cultural.</p>
+            <div class="story-meta">
+                <span class="value-tag">Respeto</span>
+                <span class="difficulty-tag">Intermedio</span>
+            </div>
+        </div>
+    </div>
+  </div>
+                        
+                        <!-- Dentro de la sección de Enseñanzas, en el panel "ejemplos" -->
+<div class="tab-panel" id="ejemplos">
+    <!-- Ejemplo 1 - Original -->
+    <div class="example-card">
+        <h3>¿Qué harías tú? - Situación 1</h3>
+        <p>Imagina que ves a un compañero siendo molestado por otros estudiantes. ¿Cómo actuarías aplicando los valores de respeto y solidaridad?</p>
+        <button class="btn btn-outline show-answer-btn">Ver respuesta sugerida</button>
+        <div class="answer">
+            <p><strong>Valores aplicados:</strong> Respeto y Solidaridad</p>
+            <p><strong>Respuesta sugerida:</strong> Me acercaría al compañero que está siendo molestado, le mostraría mi apoyo y buscaría la ayuda de un adulto responsable como el profesor o director. Me interpondría pacíficamente diciendo "Todos merecemos respeto" y acompañaría al compañero a un lugar seguro.</p>
+            <p><strong>¿Por qué es importante?</strong> Esta acción demuestra respeto por la dignidad de todos y solidaridad con quien está en dificultades, creando un ambiente escolar más seguro e inclusivo.</p>
+        </div>
+    </div>
+    
+    <!-- Ejemplo 2 - Nuevo -->
+    <div class="example-card">
+        <h3>¿Qué harías tú? - Situación 2</h3>
+        <p>Encontraste un teléfono celular en el baño de la escuela. Sabes de quién es, pero nadie te vio recogerlo. ¿Qué decisión tomarías?</p>
+        <button class="btn btn-outline show-answer-btn">Ver respuesta sugerida</button>
+        <div class="answer">
+            <p><strong>Valores aplicados:</strong> Honestidad y Responsabilidad</p>
+            <p><strong>Respuesta sugerida:</strong> Buscaría inmediatamente al dueño del teléfono para devolvérselo. Si no lo encuentro rápido, lo llevaría a la dirección de la escuela para que lo guarden en objetos perdidos.</p>
+            <p><strong>¿Por qué es importante?</strong> La honestidad significa hacer lo correcto incluso cuando nadie nos está observando. Además, ser responsable con las pertenencias ajenas construye confianza y credibilidad.</p>
+        </div>
+    </div>
+    
+    <!-- Ejemplo 3 - Nuevo -->
+    <div class="example-card">
+        <h3>¿Qué harías tú? - Situación 3</h3>
+        <p>Tienes un examen importante mañana, pero tus amigos te invitan a una fiesta esta noche. ¿Cómo manejas esta situación?</p>
+        <button class="btn btn-outline show-answer-btn">Ver respuesta sugerida</button>
+        <div class="answer">
+            <p><strong>Valores aplicados:</strong> Responsabilidad y Perseverancia</p>
+            <p><strong>Respuesta sugerida:</strong> Agradecería la invitación a mis amigos pero explicaría que tengo que estudiar para el examen. Podría sugerir reunirnos otro día para celebrar después del examen.</p>
+            <p><strong>¿Por qué es importante?</strong> La responsabilidad implica cumplir con nuestros deberes antes que los placeres inmediatos. La perseverancia en nuestros estudios nos prepara mejor para el futuro.</p>
+        </div>
+    </div>
+    
+    <!-- Ejemplo 4 - Nuevo -->
+    <div class="example-card">
+        <h3>¿Qué harías tú? - Situación 4</h3>
+        <p>Ves que un compañero nuevo tiene dificultades para integrarse al grupo porque viene de otra cultura. ¿Cómo puedes ayudar?</p>
+        <button class="btn btn-outline show-answer-btn">Ver respuesta sugerida</button>
+        <div class="answer">
+            <p><strong>Valores aplicados:</strong> Empatía, Tolerancia y Solidaridad</p>
+            <p><strong>Respuesta sugerida:</strong> Me acercaría al compañero nuevo, me presentaría y le preguntaría sobre su cultura e intereses. Lo invitaría a unirse a nuestro grupo durante el recreo y le explicaría las costumbres de nuestra escuela.</p>
+            <p><strong>¿Por qué es importante?</strong> La empatía nos permite entender cómo se siente alguien nuevo, la tolerancia nos ayuda a valorar las diferencias culturales, y la solidaridad crea un ambiente inclusivo para todos.</p>
+        </div>
+    </div>
+    
+    <!-- Ejemplo 5 - Nuevo -->
+    <div class="example-card">
+        <h3>¿Qué harías tú? - Situación 5</h3>
+        <p>Tu equipo perdió un partido importante por un error que cometiste. Tus compañeros están molestos. ¿Cómo reaccionas?</p>
+        <button class="btn btn-outline show-answer-btn">Ver respuesta sugerida</button>
+        <div class="answer">
+            <p><strong>Valores aplicados:</strong> Humildad y Responsabilidad</p>
+            <p><strong>Respuesta sugerida:</strong> Reconocería mi error ante el equipo, pediría disculpas sinceramente y me comprometería a practicar más para mejorar. También destacaría los esfuerzos de mis compañeros durante el partido.</p>
+            <p><strong>¿Por qué es importante?</strong> La humildad nos permite reconocer nuestros errores y aprender de ellos, mientras que la responsabilidad significa aceptar las consecuencias de nuestras acciones y trabajar para mejorar.</p>
+        </div>
+    </div>
+</div>
+                        <!-- Panel de Reflexiones -->
+                        <div class="tab-panel" id="reflexiones">
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre el Respeto</h3>
+                                <p>El respeto es la base de la convivencia pacífica. Reflexiona: ¿Cómo has demostrado respeto en tu vida diaria? ¿Qué impacto ha tenido en tus relaciones?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Honestidad</h3>
+                                <p>La honestidad construye confianza. Piensa: ¿En qué situaciones es difícil ser honesto? ¿Por qué es importante mantenerla a pesar de las dificultades?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Responsabilidad</h3>
+                                <p>La responsabilidad nos hace autónomos. Reflexiona: ¿Cómo ha influido la responsabilidad en tu desarrollo personal y en tu contribución a la sociedad?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Solidaridad</h3>
+                                <p>La solidaridad fortalece las comunidades. Piensa: ¿Qué actos de solidaridad has presenciado o realizado? ¿Cómo cambian la sociedad?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Perseverancia</h3>
+                                <p>La perseverancia lleva al éxito. Reflexiona: ¿En qué momento de tu vida la perseverancia te ayudó a superar un obstáculo? ¿Qué aprendiste?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Tolerancia</h3>
+                                <p>La tolerancia promueve la diversidad. Piensa: ¿Cómo puedes fomentar la tolerancia en tu entorno escolar o familiar?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Empatía</h3>
+                                <p>La empatía conecta a las personas. Reflexiona: ¿Cómo practicar la empatía puede mejorar tus relaciones interpersonales?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Gratitud</h3>
+                                <p>La gratitud trae felicidad. Piensa: ¿Qué cosas en tu vida estás agradecido y cómo expresas esa gratitud?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Humildad</h3>
+                                <p>La humildad permite el crecimiento. Reflexiona: ¿Por qué es importante reconocer nuestras limitaciones?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Paciencia</h3>
+                                <p>La paciencia reduce el estrés. Piensa: ¿En qué situaciones has practicado la paciencia y qué beneficios trajo?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Justicia</h3>
+                                <p>La justicia promueve la equidad. Reflexiona: ¿Cómo puedes contribuir a una sociedad más justa?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                            <div class="reflection-card">
+                                <h3>Reflexión sobre la Cooperación</h3>
+                                <p>La cooperación multiplica resultados. Piensa: ¿Qué proyectos has realizado en equipo y qué aprendiste?</p>
+                                <div class="reflection-input">
+                                    <textarea placeholder="Escribe tu reflexión aquí..."></textarea>
+                                    <button class="btn btn-primary save-reflection">Guardar Reflexión</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Evaluación -->
+        <section id="evaluacion" class="section">
+            <div class="container">
+                <h2>Evaluación de Conocimientos</h2>
+                <p class="section-description">Pon a prueba tu comprensión de los valores con este cuestionario interactivo.</p>
+                
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quizProgress"></div>
+                        </div>
+                        <span class="progress-text">Pregunta <span id="currentQuestion">1</span> de <span id="totalQuestions">10</span></span>
+                    </div>
+                    
+                    <div class="quiz-content" id="quizContent">
+                        <!-- El contenido del quiz se cargará dinámicamente -->
+                    </div>
+                    
+                    <div class="quiz-results" id="quizResults">
+                        <!-- Los resultados se mostrarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Juegos -->
+        <section id="juegos" class="section">
+            <div class="container">
+                <h2>Juegos Educativos</h2>
+                <p class="section-description">Aprende valores de forma divertida a través de juegos interactivos con sistema de puntaje.</p>
+                
+                <div class="games-container">
+                    <div class="game-card">
+                        <div class="game-preview">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="game-info">
+                            <h3>Memoria de Valores</h3>
+                            <p>Encuentra las parejas de valores y sus definiciones. Gana puntos por parejas encontradas.</p>
+                            <button class="btn btn-primary" data-game="memory">Jugar ahora</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-preview">
+                            <i class="fas fa-sort-amount-down"></i>
+                        </div>
+                        <div class="game-info">
+                            <h3>Clasifica los Valores</h3>
+                            <p>Organiza los valores según su categoría. Obtén puntos por clasificaciones correctas.</p>
+                            <button class="btn btn-primary" data-game="sorting">Jugar ahora</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-preview">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <div class="game-info">
+                            <h3>Adivinanzas de Valores</h3>
+                            <p>Resuelve acertijos relacionados con valores. Acumula puntos por respuestas correctas.</p>
+                            <button class="btn btn-primary" data-game="riddles">Jugar ahora</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-area" id="gameArea">
+                    <!-- El juego seleccionado se cargará aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Recursos -->
+        <section id="recursos" class="section">
+            <div class="container">
+                <h2>Recursos Adicionales</h2>
+                <p class="section-description">Materiales complementarios para profundizar en el aprendizaje de valores.</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3><i class="fas fa-book"></i> Para Educadores</h3>
+                        <ul>
+                            <li>Guía didáctica para la enseñanza de valores</li>
+                            <li>Actividades para el aula</li>
+                            <li>Evaluaciones formativas</li>
+                        </ul>
+                        <button class="btn btn-outline">Descargar recursos</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3><i class="fas fa-home"></i> Para Familias</h3>
+                        <ul>
+                            <li>Consejos para fomentar valores en casa</li>
+                            <li>Actividades familiares</li>
+                            <li>Lecturas recomendadas</li>
+                        </ul>
+                        <button class="btn btn-outline">Descargar recursos</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3><i class="fas fa-video"></i> Multimedia</h3>
+                        <ul>
+                            <li>Videos educativos</li>
+                            <li>Presentaciones interactivas</li>
+                            <li>Podcasts sobre valores</li>
+                        </ul>
+                        <button class="btn btn-outline">Acceder a multimedia</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Valores para la Vida</h3>
+                    <p>Una plataforma educativa para el desarrollo integral a través de la enseñanza de valores.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enlaces rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#valores">Valores</a></li>
+                        <li><a href="#juegos">Juegos</a></li>
+                        <li><a href="#recursos">Recursos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>info@valoresparalavida.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Valores para la Vida. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para detalles de valor -->
+    <div class="modal" id="valueModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenido del modal se cargará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
